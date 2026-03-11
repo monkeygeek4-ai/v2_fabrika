@@ -1,0 +1,43 @@
+{
+  "_comment": "Шаблон конфига OpenClaw для Фабрики Контента. Подставь свои API-ключи.",
+
+  "models": {
+    "providers": {
+      "anthropic": {
+        "apiKey": "ВСТАВЬ_СВОЙ_ANTHROPIC_API_KEY"
+      }
+    }
+  },
+
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-6"
+      },
+      "contextTokens": 200000
+    },
+    "agents": {
+      "factory": {
+        "label": "Фабрика Контента",
+        "emoji": "🏭",
+        "workspace": "."
+      }
+    }
+  },
+
+  "channels": {
+    "telegram": {
+      "accounts": {
+        "factory": {
+          "token": "ВСТАВЬ_ТОКЕН_TELEGRAM_БОТА",
+          "bindings": [
+            {
+              "agent": "factory",
+              "chatId": "ВСТАВЬ_CHAT_ID"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
